@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#080b1b">
+  <title>WORLD LOOP AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand-mark">W</div>
+      <div><div class="brand">WORLD LOOP <span>AI</span></div><small>YOUR PERSONAL AI ASSISTANT</small></div>
+      <div class="status-dot"></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">● SYSTEM ONLINE</div>
+        <div class="orb-wrap"><div class="orb"><div class="orb-core"></div></div></div>
+        <h1>আমি তোমার <span>AI Assistant</span></h1>
+        <p id="status">কথা বলো, অথবা নিচে মেসেজ লেখো</p>
+        <button class="mic-button" onclick="startVoice()"><span>🎙</span> কথা বলো</button>
+      </section>
+
+      <section class="quick-grid">
+        <button class="quick-card" onclick="runCommand('youtube')"><b>▶</b><span>YouTube</span></button>
+        <button class="quick-card" onclick="runCommand('camera')"><b>▣</b><span>Camera</span></button>
+        <button class="quick-card" onclick="runCommand('settings')"><b>⚙</b><span>Settings</span></button>
+        <button class="quick-card" onclick="showBattery()"><b>ϟ</b><span>Battery</span></button>
+        <button class="quick-card" onclick="runCommand('alarm')"><b>◷</b><span>Alarm</span></button>
+        <button class="quick-card" onclick="runCommand('calendar')"><b>▦</b><span>Calendar</span></button>
+        <button class="quick-card" onclick="runCommand('maps')"><b>⌖</b><span>Maps</span></button>
+        <button class="quick-card" onclick="runCommand('browser')"><b>⌕</b><span>Search</span></button>
+      </section>
+
+      <section class="chat-panel">
+        <div class="section-title">AI CHAT <span>LIVE SESSION</span></div>
+        <div id="messages" class="messages">
+          <div class="bubble ai">হ্যালো! আমি WORLD LOOP AI। কীভাবে সাহায্য করতে পারি?</div>
+        </div>
+        <div class="composer">
+          <input id="prompt" placeholder="এখানে লিখে পাঠাও..." onkeydown="if(event.key==='Enter')sendMessage()">
+          <button onclick="sendMessage()">➤</button>
+        </div>
+      </section>
+
+      <section class="chat-panel tools-panel">
+        <div class="section-title">SMART TOOLS <span>ON DEVICE</span></div>
+        <div class="tool-row">
+          <button class="tool-button" onclick="showDateTime()">📅 Date & Time</button>
+          <button class="tool-button" onclick="openSearch()">🌐 Web Search</button>
+          <button class="tool-button" onclick="calculate()">🧮 Calculator</button>
+        </div>
+        <textarea id="noteText" placeholder="তোমার নোট এখানে লেখো..." rows="3"></textarea>
+        <button class="save-button" onclick="saveNote()">NOTE SAVE</button>
+        <div id="savedNote" class="saved-note"></div>
+      </section>
+
+      <section class="settings-panel">
+        <div class="section-title">AI CONFIGURATION <span>OPTIONAL</span></div>
+        <input id="apiKey" class="key-input" type="password" placeholder="Gemini API Key বসাও">
+        <button class="save-button" onclick="saveKey()">API KEY SAVE</button>
+        <small>API key শুধু নিজের ফোনে রাখবে। কারও সঙ্গে শেয়ার করবে না।</small>
+      </section>
+    </main>
+    <footer>WORLD LOOP AI <span>•</span> VERSION 1.0</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
